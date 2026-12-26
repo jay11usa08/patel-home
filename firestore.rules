@@ -1,0 +1,66 @@
+rules_version = '2';
+
+// ================================================================
+// Patel-Home (Crafted by Jay Patel) — Hardened Firestore Security Rules
+// Strict Multi-Device Isolation: Sirf logged-in owner hi apna
+// hisab-kitab, udhaar, bills, tasks aur survey dekh/edit kar sakta hai!
+// ================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function validDocSize() {
+      return request.resource.data.keys().size() <= 40;
+    }
+
+    // Private per-user data tree (supports nested subcollections safely)
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+                            && validDocSize()
+                            && (!('uid' in request.resource.data) || request.resource.data.uid == userId);
+      allow delete: if isOwner(userId);
+
+      match /{document=**} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validDocSize();
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // Safe User ID -> Email lookup table (for "User ID + Password" login)
+    // Allows exact-ID `get` only (no `list`, so nobody can scrape all users)
+    match /usernames/{username} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if isSignedIn()
+                    && username.matches('^[a-z0-9._-]{3,32}$')
+                    && !exists(/databases/$(database)/documents/usernames/$(username))
+                    && request.resource.data.keys().hasOnly(['email', 'uid'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() <= 120;
+      allow update: if isSignedIn()
+                    && resource.data.uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['email', 'uid'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() <= 120;
+      allow delete: if isSignedIn()
+                    && resource.data.uid == request.auth.uid;
+    }
+
+    // Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
