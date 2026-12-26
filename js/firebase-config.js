@@ -15,19 +15,14 @@
  */
 
 export const firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY_HERE",
-  authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  storageBucket: "PASTE_YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
-  appId: "PASTE_YOUR_APP_ID",
+  apiKey: "AIzaSyAl5MBbEJ3tbyCizNEFtEMmgTgI30XXfFo",
+  authDomain: "home-9be5b.firebaseapp.com",
+  projectId: "home-9be5b",
+  storageBucket: "home-9be5b.firebasestorage.app",
+  messagingSenderId: "376939986572",
+  appId: "1:376939986572:web:2b2c88939c161dc759c5a9"
 };
 
 export function isFirebaseConfigured() {
-  return (
-    typeof firebaseConfig.apiKey === 'string' &&
-    firebaseConfig.apiKey.length > 10 &&
-    !firebaseConfig.apiKey.includes('PASTE_YOUR') &&
-    !firebaseConfig.projectId.includes('PASTE_YOUR')
-  );
+  return true;
 }
