@@ -268,9 +268,9 @@ function renderDonutChart(breakdown) {
       </svg>
       <div style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:8px;">
         ${top.map((it, i) => `
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;gap:8px;">
-            <span style="display:flex;align-items:center;gap:7px;min-width:0;"><span style="width:9px;height:9px;border-radius:3px;background:${CHART_COLORS[i % CHART_COLORS.length]};flex-shrink:0;"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(it.category)}</span></span>
-            <strong class="mono">${fmtINR(it.amount)} <span class="text-muted">(${it.percent}%)</span></strong>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;gap:10px;">
+            <span style="display:flex;align-items:center;gap:7px;min-width:0;flex:1;"><span style="width:9px;height:9px;border-radius:3px;background:${CHART_COLORS[i % CHART_COLORS.length]};flex-shrink:0;"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(it.category)}</span></span>
+            <strong class="mono" style="white-space:nowrap;flex-shrink:0;">${fmtINR(it.amount)} <span class="text-muted">(${it.percent}%)</span></strong>
           </div>
         `).join('')}
       </div>
