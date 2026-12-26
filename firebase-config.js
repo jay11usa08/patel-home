@@ -15,12 +15,12 @@
  */
 
 export const firebaseConfig = {
-  apiKey: "AIzaSyD2z28LTmV0pzYfdb63g8hu_Yf3sRa4HQA",
-  authDomain: "jayhome-8bdbc.firebaseapp.com",
-  projectId: "jayhome-8bdbc",
-  storageBucket: "jayhome-8bdbc.firebasestorage.app",
-  messagingSenderId: "204082638686",
-  appId: "1:204082638686:web:aad10316c972ca04f1e9cf",
+  apiKey: "AIzaSyAl5MBbEJ3tbyCizNEFtEMmgTgI30XXfFo",
+  authDomain: "home-9be5b.firebaseapp.com",
+  projectId: "home-9be5b",
+  storageBucket: "home-9be5b.firebasestorage.app",
+  messagingSenderId: "376939986572",
+  appId: "1:376939986572:web:2b2c88939c161dc759c5a9"
 };
 
 export function isFirebaseConfigured() {
