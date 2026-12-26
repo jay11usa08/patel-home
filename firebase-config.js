@@ -27,7 +27,7 @@ export function isFirebaseConfigured() {
   return (
     typeof firebaseConfig.apiKey === 'string' &&
     firebaseConfig.apiKey.length > 10 &&
-    !firebaseConfig.apiKey.includes('PASTE_YOUR') &&
-    !firebaseConfig.projectId.includes('PASTE_YOUR')
+    !firebaseConfig.apiKey.includes('AIzaSyAl5MBbEJ3tbyCizNEFtEMmgTgI30XXfFo') &&
+    !firebaseConfig.projectId.includes('home-9be5b')
   );
 }
